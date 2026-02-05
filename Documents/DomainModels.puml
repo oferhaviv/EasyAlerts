@@ -1,0 +1,49 @@
+@startuml
+title Domain Models (Example)
+
+skinparam classAttributeIconSize 0
+
+class User {
+  +id: UUID
+  +email: String
+  +name: String
+  +status: UserStatus
+  +createdAt: DateTime
+}
+
+enum UserStatus {
+  ACTIVE
+  SUSPENDED
+}
+
+class Organization {
+  +id: UUID
+  +name: String
+}
+
+class Project {
+  +id: UUID
+  +name: String
+  +description: String
+  +createdAt: DateTime
+}
+
+class Task {
+  +id: UUID
+  +title: String
+  +state: TaskState
+  +dueDate: Date
+}
+
+enum TaskState {
+  TODO
+  IN_PROGRESS
+  DONE
+}
+
+Organization "1" o-- "0..*" User : members
+Organization "1" o-- "0..*" Project
+Project "1" o-- "0..*" Task
+User "1" --> "0..*" Task : assignedTo
+
+@enduml
