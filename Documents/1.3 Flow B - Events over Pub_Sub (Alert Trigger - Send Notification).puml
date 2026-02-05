@@ -1,0 +1,37 @@
+@startuml
+title Flow B - Events over Pub/Sub (Alert Trigger -> Send Notification)
+
+participant "Scheduler\n(Cloud Scheduler)" as SCH
+participant "Poll Job\n(Application Use Case)" as JOB
+participant "Market Data Provider\n(Finnhub Adapter)" as DATA
+participant "Alerts Repo\n(Sheets Adapter)" as REPO
+participant "Engine\n(Domain)" as ENG
+participant "Pub/Sub Topic\nnotifications.outbox" as TOPIC
+participant "Telegram Delivery Worker" as WORKER
+participant "Telegram API" as TG
+actor "User" as U
+
+SCH -> JOB: HTTP /jobs/poll (every N minutes)
+
+JOB -> DATA: getQuote(AAPL)
+DATA --> JOB: Quote(price=500.23, ts=...)
+
+JOB -> REPO: listOpenBySymbol(AAPL)
+REPO --> JOB: [alerts...]
+
+JOB -> ENG: shouldTrigger(alert, quote)
+ENG --> JOB: true
+
+JOB -> REPO: update alert -> TRIGGERED
+REPO --> JOB: OK
+
+JOB -> TOPIC: publish SendMessageRequested\n(attributes: channel=telegram, userId=...)
+TOPIC --> WORKER: deliver message
+
+WORKER -> WORKER: dedupe(notificationId)?
+WORKER -> TG: sendMessage(chatId, text)
+TG --> WORKER: ok
+
+WORKER --> U: (Telegram delivers)\n"🚨 AAPL מעל 500 (500.23). התראה #123 נסגרה"
+
+@enduml

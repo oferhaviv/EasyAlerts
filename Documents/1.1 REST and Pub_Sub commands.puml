@@ -1,0 +1,122 @@
+@startuml
+title Message Schemas (Commands via REST, Events via Pub/Sub)
+
+skinparam classAttributeIconSize 0
+
+package "REST Commands (Request/Response DTOs)" {
+
+  class CreateAlertRequest {
+    +requestId: UUID
+    +userId: String
+    +channel: Channel
+    +symbol: String
+    +direction: Direction
+    +threshold: Decimal
+    +oneShot: Boolean
+    +note: String [0..1]
+  }
+
+  class CreateAlertResponse {
+    +requestId: UUID
+    +alertId: String
+    +status: AlertStatus
+    +createdAt: DateTime
+  }
+
+  class ListAlertsResponse {
+    +requestId: UUID
+    +alerts: AlertView[*]
+  }
+
+  class CancelAlertRequest {
+    +requestId: UUID
+    +userId: String
+    +channel: Channel
+    +alertId: String
+  }
+
+  class CancelAlertResponse {
+    +requestId: UUID
+    +alertId: String
+    +status: AlertStatus
+    +canceledAt: DateTime
+  }
+
+  class AlertView {
+    +alertId: String
+    +symbol: String
+    +direction: Direction
+    +threshold: Decimal
+    +status: AlertStatus
+    +createdAt: DateTime
+  }
+}
+
+package "Pub/Sub Events (Domain + Notification)" {
+
+  class AlertTriggeredEvent {
+    +eventId: UUID
+    +eventType: String = "AlertTriggered"
+    +occurredAt: DateTime
+    --
+    +alertId: String
+    +userId: String
+    +channel: Channel
+    +symbol: String
+    +direction: Direction
+    +threshold: Decimal
+    +triggerPrice: Decimal
+    +quoteTimestamp: DateTime
+  }
+
+  class SendMessageRequested {
+    +messageId: UUID
+    +eventType: String = "SendMessageRequested"
+    +occurredAt: DateTime
+    --
+    +channel: Channel
+    +userId: String
+    +notificationId: UUID
+    +template: String
+    +params: Map
+    +dedupeKey: String
+  }
+
+  class PubSubAttributes {
+    +schemaVersion: String
+    +eventType: String
+    +channel: String
+    +userId: String
+    +orderingKey: String
+    +traceId: String
+  }
+}
+
+enum Channel {
+  telegram
+  whatsapp
+  discord
+  web
+}
+
+enum Direction {
+  ABOVE
+  BELOW
+}
+
+enum AlertStatus {
+  OPEN
+  TRIGGERED
+  CANCELED
+}
+
+CreateAlertRequest --> Channel
+CreateAlertRequest --> Direction
+CreateAlertResponse --> AlertStatus
+
+AlertTriggeredEvent --> Channel
+AlertTriggeredEvent --> Direction
+
+SendMessageRequested --> Channel
+
+@enduml

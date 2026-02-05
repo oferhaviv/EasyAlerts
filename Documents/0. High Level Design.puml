@@ -1,0 +1,101 @@
+@startuml
+title High Level Architecture
+
+skinparam componentStyle rectangle
+
+cloud Services {
+cloud "Telegram" as TG
+cloud "WhatsApp" as WA
+cloud "Discord"
+
+}
+
+package "BOT Package" as BP {
+  [Telegram BOT] as TG_BOT
+  [WhatsApp BOT] as WA_BOT
+  [Discord BOT] as D_BOT
+}
+
+package "API Layer" as api{
+  [API Gateway] as gateway
+  [Auth Middleware] as auth
+  [REST Controllers] as controllers
+}
+
+package "Application Layer" {
+  [Use Case Services] as appsvc
+  [DTO Mappers] as mappers
+  [Validators] as validators
+  [Polling Job / Evaluator] as poller
+
+}
+
+package "Domain Layer" as DOM {
+  [Engine (Rules)] as engine
+}
+
+package "Messaging Layer" as MSG {
+  queue "GCP Pub/Sub\nTopic: notifications.outbox" as outbox
+  queue "GCP Pub/Sub\nTopic: product.events (optional)" as events
+}
+
+package "Delivery Workers (Outbound)" as DW {
+  [Telegram Delivery Worker] as TG_W
+  [WhatsApp Delivery Worker] as WA_W
+  [Discord Delivery Worker] as DC_W
+}
+package "Infrastructure Layer" as IFS {
+  [DB mediator] as data
+  [Nasdaq Real-time] as broker
+  [External Integrations] as ext
+}
+
+'Main DB refer to the actual DB
+database "Main DB" as db
+note left of db
+Google Sheet
+end note
+cloud "Nasdaq"
+note right of Nasdaq
+WEB service
+end note
+
+
+WA -d-> WA_BOT
+TG -d-> TG_BOT
+Discord -d-> D_BOT
+
+WA_BOT --> gateway
+TG_BOT --> gateway
+D_BOT --> gateway
+gateway -r-> auth
+auth -r-> controllers
+controllers <--> validators
+controllers --> appsvc
+appsvc --> mappers
+appsvc -d-> IFS
+
+appsvc --> engine
+appsvc --> events : publish domain events\n(AlertCreated/Canceled) [optional]
+appsvc --> outbox : publish SendMessageRequested\n(for confirmations, optional)
+
+
+poller --> mdp : getQuote(symbol)
+poller --> repo : listOpenBySymbol / update
+poller --> engine : shouldTrigger(...)
+poller --> events : publish AlertTriggered [optional]
+poller --> outbox : publish SendMessageRequested\n(channel,userId,...)
+
+' --- Outbound: Workers consume Pub/Sub and send to platforms
+outbox --> TG_W
+outbox --> WA_W
+outbox --> DC_W
+
+TG_W -u-> TG_BOT : sendMessage
+WA_W -u-> WA_BOT : sendMessage
+DC_W -u-> D_BOT : sendMessage
+
+
+data <--> db
+broker <-- Nasdaq
+@enduml

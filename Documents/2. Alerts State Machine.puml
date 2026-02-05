@@ -1,0 +1,37 @@
+@startuml
+title Alert State Machine (One-shot Alerts)
+
+skinparam state {
+  BackgroundColor White
+  BorderColor Black
+}
+
+[*] --> OPEN : create
+
+state OPEN {
+  [*] --> ACTIVE
+  ACTIVE --> ACTIVE : price checked\n(no trigger)
+}
+
+OPEN --> TRIGGERED : shouldTrigger == true\n(>= threshold for ABOVE\n<= threshold for BELOW)\n+ send notification
+OPEN --> CANCELED : cancel by user/admin
+OPEN --> EXPIRED : optional\n(time window ended)
+
+TRIGGERED --> [*]
+CANCELED --> [*]
+EXPIRED --> [*]
+
+note right of OPEN
+One-shot rule:
+- once triggered, remove from active set
+- idempotent send via notificationId/dedupeKey
+end note
+
+note right of EXPIRED
+Optional capability:
+- alert valid only during:
+  - Regular session
+  - or until date/time
+end note
+
+@enduml

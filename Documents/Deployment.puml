@@ -1,0 +1,28 @@
+@startuml
+title Deployment (Optional)
+
+node "Client Devices" {
+  artifact "Web Browser"
+  artifact "Mobile App"
+}
+
+node "Cloud / Kubernetes" {
+  node "Ingress" as ingress
+  node "API Service" as api
+  node "Worker Service" as worker
+}
+
+database "PostgreSQL" as db
+queue "Message Broker" as broker
+node "External Services" as ext
+
+"Web Browser" --> ingress
+"Mobile App" --> ingress
+ingress --> api
+api --> db
+api --> broker
+worker --> broker
+worker --> db
+api --> ext
+
+@enduml

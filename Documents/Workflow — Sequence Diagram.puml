@@ -1,0 +1,25 @@
+@startuml
+title Workflow: Create Project
+
+actor Client as client
+participant "API Gateway" as gateway
+participant "Auth Middleware" as auth
+participant "Projects Controller" as ctrl
+participant "CreateProject UseCase" as uc
+participant "Project Repository" as repo
+database "DB" as db
+
+client -> gateway: POST /v1/projects (CreateProjectRequest)
+gateway -> auth: validate token
+auth --> gateway: OK
+
+gateway -> ctrl: forward request
+ctrl -> uc: execute(command)
+uc -> repo: save(project)
+repo -> db: INSERT project
+db --> repo: projectId
+repo --> uc: Project
+uc --> ctrl: ProjectResponse
+ctrl --> client: 201 Created + ProjectResponse
+
+@enduml

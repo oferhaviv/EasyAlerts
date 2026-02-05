@@ -1,0 +1,69 @@
+@startuml
+title Components & Messaging Topology (Services + Topics)
+
+skinparam componentStyle rectangle
+
+package "Agents" {
+  [Telegram Bot] as tg_bot
+  [Future: WhatsApp Agent] as wa_bot
+}
+
+package "Core Product" {
+  [Business API\n(Use-cases / REST)] as api
+  [Polling Job\n(Poll+Evaluate)] as poller
+}
+
+package "Admin & Reporting" {
+  [Admin UI] as admin_ui
+  [Admin API] as admin_api
+  [Reporting Service] as reporting
+}
+
+package "Delivery Workers" {
+  [Telegram Delivery Worker] as tg_worker
+  [WhatsApp Delivery Worker] as wa_worker
+}
+
+package "Infrastructure" {
+  database "Alerts Store\n(Google Sheets -> later Postgres)" as db
+  [Market Data Provider\n(Finnhub Adapter)] as finnhub
+  queue "Pub/Sub Topic\nproduct.events" as topic_events
+  queue "Pub/Sub Topic\nnotifications.outbox" as topic_outbox
+  queue "Pub/Sub Topic\naudit.metrics (optional)" as topic_audit
+  [Cloud Scheduler] as scheduler
+}
+
+' --- REST Paths (Commands/Queries)
+tg_bot --> api : REST\n/v1/alerts\n/v1/alerts:list\n/v1/alerts:cancel\n/v1/ask
+wa_bot --> api : REST (same contract)
+
+admin_ui --> admin_api : REST\n/admin/policy\n/admin/status
+admin_api --> api : REST\n(set policy / read status)
+
+api --> db : Repo Port
+api --> finnhub : (optional)\nvalidation/resolve
+poller --> db : listOpenBySymbol\nupdate status
+poller --> finnhub : getQuote(symbol)
+
+' --- Scheduling
+scheduler --> poller : HTTP trigger\n/jobs/poll
+
+' --- Events (Domain)
+api --> topic_events : publish\nAlertCreated\nAlertCanceled
+poller --> topic_events : publish\nAlertTriggered
+
+' --- Notifications (Outbox)
+poller --> topic_outbox : publish\nSendMessageRequested\n(attrs: channel,userId)
+api --> topic_outbox : publish\n(optional)\nSendMessageRequested (admin broadcast)
+
+' --- Consumers
+topic_outbox --> tg_worker : subscription filter\nchannel=telegram
+topic_outbox --> wa_worker : subscription filter\nchannel=whatsapp
+
+topic_events --> reporting : subscription\n(AlertCreated/Triggered/Canceled)
+topic_audit --> reporting : subscription\n(optional)
+
+tg_worker --> tg_bot : external API call\n(telegram sendMessage)
+wa_worker --> wa_bot : external API call\n(whatsapp sendMessage)
+
+@enduml

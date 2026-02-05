@@ -1,0 +1,29 @@
+@startuml
+title REST API Contracts (Example)
+
+interface ProjectsAPI {
+  +POST /v1/projects
+  +GET /v1/projects/{projectId}
+  +GET /v1/projects?orgId=&page=&size=
+  +PATCH /v1/projects/{projectId}
+  +DELETE /v1/projects/{projectId}
+}
+
+class CreateProjectRequest {
+  +orgId: UUID
+  +name: String
+  +description: String
+}
+
+class ProjectResponse {
+  +id: UUID
+  +orgId: UUID
+  +name: String
+  +description: String
+  +createdAt: DateTime
+}
+
+ProjectsAPI ..> CreateProjectRequest : body
+ProjectsAPI ..> ProjectResponse : returns
+
+@enduml

@@ -1,0 +1,27 @@
+@startuml
+title Use Cases
+
+left to right direction
+
+actor "User" as user
+actor "Admin" as admin
+actor "External Identity Provider" as idp
+
+usecase "Login" as UC_Login
+usecase "Create Project" as UC_CreateProject
+usecase "View Project" as UC_ViewProject
+usecase "Update Project" as UC_UpdateProject
+usecase "Delete Project" as UC_DeleteProject
+usecase "Manage Users" as UC_ManageUsers
+
+user --> UC_Login
+user --> UC_CreateProject
+user --> UC_ViewProject
+user --> UC_UpdateProject
+
+admin --> UC_DeleteProject
+admin --> UC_ManageUsers
+
+idp --> UC_Login
+
+@enduml

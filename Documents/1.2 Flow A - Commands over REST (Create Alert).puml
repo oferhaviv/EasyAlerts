@@ -1,0 +1,23 @@
+@startuml
+title Flow A - Commands over REST (Create Alert)
+
+actor "User" as U
+participant "Telegram Bot\n(Agent)" as BOT
+participant "Business API\n(Application Layer)" as API
+participant "Alerts Repo\n(Sheets Adapter)" as REPO
+participant "Engine\n(Domain)" as ENG
+
+U -> BOT: "AAPL פורצת בשער 500"
+BOT -> BOT: NLP / Parse -> CreateAlertRequest
+
+BOT -> API: POST /v1/alerts\nCreateAlertRequest
+API -> ENG: validate + normalize(command)
+ENG --> API: AlertRule(valid)
+
+API -> REPO: create(alertRule)
+REPO --> API: alertId
+
+API --> BOT: 201 Created\nCreateAlertResponse(alertId, OPEN)
+BOT --> U: "✅ נוצרה התראה #123: AAPL מעל 500"
+
+@enduml
