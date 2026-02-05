@@ -5,17 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="9d860440-a79d-401c-9a7c-64e492038361" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Documents/0. High Level Design.puml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Documents/0.1 HLD Clean.puml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Documents/1.1 REST and Pub_Sub commands.puml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Documents/1.2 Flow A - Commands over REST (Create Alert).puml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Documents/1.3 Flow B - Events over Pub_Sub (Alert Trigger - Send Notification).puml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Documents/1.4 Components &amp; Messaging Topology (Services and Topics).puml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Documents/2. Alerts State Machine.puml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Documents/Deployment.puml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Documents/Endpoint Class Interface.puml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Documents/Use Case Diagram - Project Manager.puml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Documents/Workflow — Sequence Diagram.puml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Documents/0.1 HLD Clean.puml" beforeDir="false" afterPath="$PROJECT_DIR$/Documents/0.1 HLD Clean.puml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -26,6 +18,7 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="UML Sequence" />
+        <option value="Python Script" />
       </list>
     </option>
   </component>
@@ -52,6 +45,9 @@
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="D:\PythonProjects\EasyAlerts\Documents" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="D:\PythonProjects\EasyAlerts\src" />
     </key>
   </component>
   <component name="SharedIndexes">

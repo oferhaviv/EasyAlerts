@@ -10,22 +10,22 @@ cloud "Messaging Platforms" {
   cloud "Discord" as DC
 }
 
-package "Agents (Inbound/Outbound)" {
-  [Telegram Bot] as TG_BOT
-  [WhatsApp Bot] as WA_BOT
-  [Discord Bot] as DC_BOT
+package "🤖 Agents (Inbound/Outbound)" {
+  [Telegram BOT] as TG_BOT
+  [WhatsApp BOT] as WA_BOT
+  [Discord BOT] as DC_BOT
 }
 
-package "Application (Use Cases)" {
+package "Application Layer (Use Cases)" {
   [REST API\n(Controllers + UseCases)] as API
   [Poll & Evaluate Job\n(UseCase)] as POLL
 }
 
-package "Domain (Core)" {
+package "Domain (Core Engine)" {
   [Alert Engine\n(Rules)] as ENG
   interface "AlertsRepository\n(Port)" as ALERTS_REPO
   interface "MarketDataProvider\n(Port)" as MKT_PORT
-  interface "Notifier\n(Port)" as NOTIFIER_PORT
+
 }
 
 package "Messaging (Async)" {
@@ -35,10 +35,12 @@ package "Messaging (Async)" {
 
 
 package "Infrastructure (Adapters)" {
-  [Sheets Alerts Repo\n(Adapter)] as SHEETS_REPO
-
-
-  [NASDAQ Quotes Provider\n(Finnhub Adapter)] as NASDAQ
+   package "Alert Repo Adapters" as data {
+  [Google Sheets\n(Adapter)] as SHEETS_REPO
+}
+package "NASDAQ Data" {
+  [Finnhub\nAdapter] as NASDAQ
+  }
   [Cloud Scheduler] as SCHED
 }
 database "Google Sheets\n(MVP DB)" as SHEETS
@@ -55,7 +57,7 @@ DC_BOT --> API : REST Commands/Queries
 API --> ENG : validate/normalize\n(create/cancel/list)
 API --> ALERTS_REPO : create/list/update
 ALERTS_REPO <|.. SHEETS_REPO
-SHEETS_REPO --> SHEETS
+SHEETS_REPO ..> SHEETS
 
 ' -------- Scheduled Polling --------
 SCHED --> POLL : HTTP trigger\n/jobs/poll
@@ -67,10 +69,10 @@ POLL --> ALERTS_REPO : listOpenBySymbol\nupdateTriggered
 POLL --> ENG : shouldTrigger(alert, quote)
 
 ' -------- Async Notifications --------
-POLL --> OUTBOX : publish SendMessageRequested\n(attrs: channel,userId)
-OUTBOX -u.> TG_BOT #red
-OUTBOX -u.> WA_BOT #red
-OUTBOX -u.> DC_BOT #red
+POLL --> OUTBOX #gray : publish SendMessageRequested\n(attrs: channel,userId)
+OUTBOX -u.> TG_BOT #red : pull/push subscription
+OUTBOX -u.> WA_BOT #red : pull/push subscription
+OUTBOX -u.> DC_BOT #red : pull/push subscription
 
 TG_BOT .-> TG #red : sendMessage
 WA_BOT .-> WA #red: sendMessage
