@@ -5,9 +5,23 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="9d860440-a79d-401c-9a7c-64e492038361" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Documents/0.1 HLD Clean.puml" beforeDir="false" afterPath="$PROJECT_DIR$/Documents/0.1 HLD Clean.puml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/infrastructure/alerts_repo/in_memory_repo.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/infrastructure/market_data/fake_market_data.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/infrastructure/notifier/console_notifier.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/agents/telegram/webhook.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/agents/telegram/webhook.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/application/dtos/events.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/application/dtos/events.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/application/usecases/create_alert.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/application/usecases/create_alert.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/application/usecases/poll_and_evaluate.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/application/usecases/poll_and_evaluate.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/config/di.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/config/di.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/config/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/config/settings.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/domain/engine/alert_engine.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/domain/engine/alert_engine.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/domain/models/alert.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/domain/models/alert.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/domain/models/enums.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/domain/models/enums.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/domain/models/quote.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/domain/models/quote.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/domain/ports/alerts_repository.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/domain/ports/alerts_repository.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/domain/ports/market_data_provider.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/domain/ports/market_data_provider.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/domain/ports/notifier.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/domain/ports/notifier.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/main.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -37,9 +51,11 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "DefaultPlantUmlFileTemplate": "UML Sequence",
+    "Python.EasyAlerts.executor": "Run",
+    "Python.main.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "last_opened_file_path": "D:/PythonProjects/EasyAlerts/Documents",
-    "settings.editor.selected.configurable": "preferences.pluginManager"
+    "settings.editor.selected.configurable": "com.intellij.pycharm.community.ide.impl.configuration.PythonContentEntriesConfigurable"
   }
 }]]></component>
   <component name="RecentsManager">
@@ -49,6 +65,36 @@
     <key name="MoveFile.RECENT_KEYS">
       <recent name="D:\PythonProjects\EasyAlerts\src" />
     </key>
+  </component>
+  <component name="RunManager">
+    <configuration name="EasyAlerts" type="PythonConfigurationType" factoryName="Python" activateToolWindowBeforeRun="false" temporary="true">
+      <module name="EasyAlerts" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="SDK_NAME" value="Python 3.13 (EasyAlerts)" />
+      <option name="WORKING_DIRECTORY" value="D:\PythonProjects\EasyAlerts " />
+      <option name="IS_MODULE_SDK" value="false" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="SCRIPT_NAME" value="uvicorn" />
+      <option name="PARAMETERS" value="main:app --reload --host 127.0.0.1 --port 8080" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="true" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Python.EasyAlerts" />
+      </list>
+    </recent_temporary>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>
